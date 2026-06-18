@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terimakasih sudah menjadi salah satu bagian terbaik dalam hidupku !</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #9ecefa);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            overflow: hidden;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            transform: scale(0.9);
+            opacity: 0;
+            animation: fadeIn 1s forwards ease-in-out;
+        }
+        .foto-kenangan {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            margin: 0 auto 15px auto;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        .text-typing {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 90px;
+            color: #555;
+        }
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        @keyframes fadeIn {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🎵 Musik Latar -->
+    <audio id="lagu" loop>
+        <source src=Perunggu - Ini Abadi (Video Lirik).mp3 type="audio/mp3">
+    </audio>
+
+    <!-- 🎴 Kartu Ucapan Bersih Tanpa Kunci Klik -->
+    <div class="card">
+        <img src=IMG-20260518-WA0052 alt="Foto Kenangan" class="foto-kenangan">
+        
+        <h1>message for my friends!💌
+        
+        <div class="text-typing" id="pesan"></div>
+        
+        <!-- 🔘 Tombol Utama: Sekali klik untuk putar musik + munculkan pesan popup -->
+        <button class="btn" onclick="aksiKombinasi()">Klik Pesan Terakhir</button>
+    </div>
+
+    <script>
+        const kalimat = "Hi! Guys, gak kerasa ya hari keberangkatanku buat sekolah jauh dari kalian udah di depan mata. Rasanya baru kemarin kita kumpul bareng, ketawa-ketawa gak jelas, sampai sibuk gosipi hal-hal random Sekarang, tiba-tiba aku harus packing baju dan nyeberang laut buat mulai semuanya dari nol lagi di tempat baru Jujur, salah satu hal paling berat dari pergi jauh adalah harus pisah dari kalian. Bakal kangen banget sama momen-momen seru kita, obrolan gak bermutu, dan semua gosip random yang selalu sukses bikin kita heboh bareng. Di pulau seberang nanti, aku pasti bakal ngerasa kesepian di awal, dan orang pertama yang bakal aku kangenin ya kalian ini. Tapi aku tahu, kita semua punya jalan dan mimpi masing-masing yang harus dikejar. Aku berharap kita gak putus kontak ya. Jarak kita emang bakal jauh banget sekarang, tapi semoga ikatan kita tetep sedekat biasanya. Aku berharap banget, suatu saat nanti kita bisa kumpul lagi. Aku pengen ketemu kalian lagi dengan 'wajah baru' kalian—versi diri kalian yang udah jauh lebih sukses, lebih dewasa, dan udah berhasil ngeraih apa yang kalian pengen.";
+        
+        let i = 0;
+        const speed = 50; 
+
+        function ketikTeks() {
+            if (i < kalimat.length) {
+                document.getElementById("pesan").innerHTML += kalimat.charAt(i);
+                i++;
+                setTimeout(ketikTeks, speed);
+            }
+        }
+
+        window.onload = ketikTeks;
+
+        // Fungsi baru yang menggabungkan putar musik dan memunculkan pesan akhir
+        function aksiKombinasi() {
+            // 1. Putar Musik
+            const musik = document.getElementById("lagu");
+            musik.play().catch(error => {
+                console.log("Musik diblokir oleh browser.");
+            });
+
+            // 2. Munculkan Pesan Akhir
+            alert("Aku sangat bersyukur punya teman hebat seperti kalian, Maaf ya kalau aku belum bisa menjadi teman yang baik dan selalu ada untuk kalian, Persahabatan kita sangat berharga buatku "No matter how many new people I meet out there, you guys are irreplaceable. Thank you for staying by my side all this time, I will never forget you."                                         "Sampai ketemu lagi di masa depan ya, guys. Jaga diri kalian baik-baik di sini, aku pamit ya!"🥹🥰❤");
+        }
+    </script>
+
+</body>
+</html>
